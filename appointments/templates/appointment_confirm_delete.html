@@ -1,0 +1,31 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Cancel Appointment{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <h1>Cancel Appointment</h1>
+
+    <p>
+        Are you sure you want to cancel this appointment?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit" class="btn">
+            Yes, Cancel Appointment
+        </button>
+
+        <a href="{% url 'appointment_detail' appointment.pk %}">
+            Go Back
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}

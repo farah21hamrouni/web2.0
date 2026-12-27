@@ -1,0 +1,71 @@
+
+/* Forms */
+
+.form-section {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.form-section h1 {
+    color: #087e8b;
+    margin-bottom: 25px;
+}
+
+.form-section form p {
+    margin-bottom: 15px;
+}
+
+.form-section input,
+.form-section select,
+.form-section textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-section button {
+    border: none;
+    cursor: pointer;
+}
+
+.form-section a {
+    color: #087e8b;
+}
+
+.form-section .errorlist {
+    color: #dc2626;
+}
+
+
+/* Navigation buttons */
+
+.nav-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    color: #b8f2e6;
+}
+
+
+/* Appointment cards */
+
+.service-card {
+    margin: 20px 0;
+}
+
+.service-card a {
+    color: #087e8b;
+    font-weight: bold;
+}

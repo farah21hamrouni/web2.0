@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Appointment Details{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <h1>Appointment Details</h1>
+
+    <p>Doctor: {{ appointment.doctor }}</p>
+
+    <p>Patient: {{ appointment.patient }}</p>
+
+    <p>Date: {{ appointment.appointment_date }}</p>
+
+    <p>Time: {{ appointment.appointment_time }}</p>
+
+    <p>Duration: {{ appointment.duration_minutes }} minutes</p>
+
+    <p>Reason: {{ appointment.reason }}</p>
+
+    <p>Status: {{ appointment.get_status_display }}</p>
+
+    {% if appointment.prescription %}
+        <p>
+            <a href="{{ appointment.prescription.url }}">
+                View Prescription
+            </a>
+        </p>
+    {% endif %}
+
+    {% if user.role == 'PATIENT' and appointment.status == 'PENDING' %}
+
+        <a href="{% url 'appointment_update' appointment.pk %}">
+            Edit Appointment
+        </a>
+
+        <a href="{% url 'appointment_delete' appointment.pk %}">
+            Cancel Appointment
+        </a>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

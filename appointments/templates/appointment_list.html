@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Appointments{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <h1>Appointments</h1>
+
+    {% if user.role == 'PATIENT' %}
+        <a href="{% url 'appointment_create' %}" class="btn">
+            Book an Appointment
+        </a>
+    {% endif %}
+
+    {% for appointment in appointments %}
+
+        <div class="service-card">
+
+            <h3>{{ appointment.doctor }}</h3>
+
+            <p>
+                Date: {{ appointment.appointment_date }}
+            </p>
+
+            <p>
+                Time: {{ appointment.appointment_time }}
+            </p>
+
+            <p>
+                Patient: {{ appointment.patient }}
+            </p>
+
+            <p>
+                Status: {{ appointment.get_status_display }}
+            </p>
+
+            <a href="{% url 'appointment_detail' appointment.pk %}">
+                View Details
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No appointments found.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}
